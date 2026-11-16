@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Weather Dashboard</title>
+</head>
+<body>
+
+    <div class="weather-card">
+        <h1>Weather Dashboard</h1>
+        
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city name (e.g., Matale, Colombo, London)">
+            <button id="search-btn">Search</button>
+        </div>
+
+        <!-- This div will show the weather results -->
+        <div id="weather-result" class="hidden">
+            <h2 id="city-name">City Name</h2>
+            <div class="weather-info">
+                <h1 id="temperature">0°C</h1>
+                <p id="description">Weather Description</p>
+                <p id="wind-speed">Wind: 0 km/h</p>
+            </div>
+        </div>
+
+        <!-- This div will show error messages if the city is not found -->
+        <div id="error-message" class="hidden">
+            <p>City not found. Please try again.</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
