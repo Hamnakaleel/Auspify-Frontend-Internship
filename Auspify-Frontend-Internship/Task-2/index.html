@@ -24,13 +24,23 @@
             <h1>Hi, I'm Hamna Kaleel.</h1>
             <h3>IT Undergraduate & Aspiring Developer</h3>
             <p>I am a detail-oriented IT student passionate about solving problems and building useful applications. I have experience in C#, Python, and web technologies.</p>
-            <a href="#" class="btn">Download My CV</a>
+            <a href="Hamna%20Kaleel%20CV.pdf" class="btn" download="Hamna-Kaleel-CV.pdf">Download My CV</a>
         </div>
         <div class="hero-image">
-            <!-- You can put a real photo of yourself here later, for now use this -->
-            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140047.png" alt="Profile Avatar">
+            <img src="My_img.jpeg" alt="Hamna Kaleel">
         </div>
     </header>
+
+    <section id="skills" class="skills-section">
+        <h2>My Skills</h2>
+        <ul class="skills-list">
+            <li>C#</li>
+            <li>Python</li>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+    </section>
 
     <!-- PROJECTS SECTION -->
     <section id="projects" class="projects-section">
@@ -61,10 +71,14 @@
     <!-- CONTACT FORM -->
     <section id="contact" class="contact-section">
         <h2>Contact Me</h2>
-        <form action="#">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea rows="5" placeholder="Your Message" required></textarea>
+        <p class="contact-links">
+            <a href="mailto:hamnakaleel1234@gmail.com">hamnakaleel1234@gmail.com</a>
+            <a href="https://github.com/Hamnakaleel" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+        </p>
+        <form id="contact-form" action="mailto:hamnakaleel1234@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your Name" aria-label="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" aria-label="Your Message" required></textarea>
             <button type="submit" class="btn">Send Message</button>
         </form>
     </section>
@@ -73,5 +87,19 @@
         <p>© 2026 Hamna Kaleel. All rights reserved.</p>
     </footer>
 
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const formData = new FormData(event.currentTarget);
+            const subject = `Portfolio message from ${formData.get("name")}`;
+            const body = [
+                `Name: ${formData.get("name")}`,
+                `Email: ${formData.get("email")}`,
+                "",
+                formData.get("message")
+            ].join("\n");
+            window.location.href = `mailto:hamnakaleel1234@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
 </body>
 </html>
